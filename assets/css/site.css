@@ -189,8 +189,9 @@ a:active { text-decoration-thickness: .2em; }
 .sum { display: grid; gap: .5rem; font-weight: 700; }
 .sum p { position: relative; isolation: isolate; overflow: hidden; display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 1.1rem; border-radius: 99px; }
 .sum p::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 99px; background: var(--yellow); }
-.sum p + p { width: 65%; color: #fff; }
-.sum p + p::before { background: var(--ink); }
+/* Zoals in de app: de balk is zo lang als het bedrag, het bedrag zelf staat rechts. */
+.sum p + p::before { right: 35%; background: var(--ink); }
+.sum p + p > :first-child { color: #fff; }
 .nest { display: grid; gap: .6rem; font-weight: 700; }
 .eggs { display: flex; gap: 2.4%; }
 .eggs i { flex: 1; max-width: 1.95rem; aspect-ratio: 3 / 4; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; border: 2.5px solid var(--ink); background: var(--cream); }
