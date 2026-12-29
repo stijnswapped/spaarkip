@@ -2,24 +2,24 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ff5ba3">
   <title>Spaarkip: zie wat je nog over hebt</title>
   <meta name="description" content="Spaarkip is een budgetapp voor je iPhone, met drie kippen. Zonder account, en wat je invult blijft op je telefoon.">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icoon/icoon-64.png">
   <link rel="apple-touch-icon" href="assets/icoon/icoon-180.png">
-  <link rel="preload" href="assets/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#inhoud">Naar de tekst</a>
-  <div class="hero">
+  <div class="hero ground-pink">
     <div class="wide">
       <header class="top">
-        <a class="home" href="./"><img src="assets/icoon/icoon-180.png" width="40" height="40" alt="">Spaarkip</a>
-        <nav aria-label="Pagina's"><ul><li><a href="privacy.html">Privacy</a></li><li><a href="hulp.html">Hulp</a></li></ul></nav>
+        <a class="home" href="./" aria-current="page"><img src="assets/icoon/icoon-180.png" width="40" height="40" alt="">Spaarkip</a>
+        <nav aria-label="Pagina's"><ul><li><a class="pill" href="privacy.html">Privacy</a></li><li><a class="pill" href="hulp.html">Hulp</a></li></ul></nav>
       </header>
       <div class="hero-in">
         <h1>Zie wat je nog over hebt</h1>
@@ -28,9 +28,9 @@
           <p class="small">Gratis, zonder account en zonder reclame.<br>Nog niet in de App Store.</p>
         </div>
         <div class="flock">
-          <img class="chiken" src="assets/kippen/chiken.svg" width="650" height="850" alt="Chiken, een witte kip met grijze veren">
-          <img class="nugget" src="assets/kippen/nugget.svg" width="550" height="935" alt="Nugget, een slanke oranjebruine kip">
-          <img class="cashew" src="assets/kippen/cashew.svg" width="960" height="690" alt="Cashew, een brede grijze kip">
+          <span class="hen chiken"><img src="assets/kippen/chiken.svg" width="650" height="850" alt="Chiken, een witte kip met grijze veren"></span>
+          <span class="hen nugget"><img src="assets/kippen/nugget.svg" width="550" height="935" alt="Nugget, een slanke oranjebruine kip"></span>
+          <span class="hen cashew"><img src="assets/kippen/cashew.svg" width="960" height="690" alt="Cashew, een brede grijze kip"></span>
         </div>
       </div>
     </div>
@@ -38,7 +38,9 @@
   <main id="inhoud">
     <section class="scallop">
       <div class="wide month">
-        <div class="phone"><img src="assets/schermen/maand.webp" width="780" height="1696" alt="Het maandscherm van Spaarkip. Bovenaan staat groot € 779,91 nog over. Daaronder zit Chiken op een nest met eieren en staan de rekeningen die eraan komen."></div>
+        <div class="phone-in">
+            <a class="phone" href="assets/schermen/maand.webp"><span class="frame"><img src="assets/schermen/maand.webp" width="780" height="1696" alt="Het maandscherm van Spaarkip. Bovenaan staat groot € 779,91 nog over. Daaronder zit Chiken op een nest met eieren en staan de rekeningen die eraan komen."></span><span class="glass"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.6 12.6 17 17M14 8.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Z" fill="none" stroke="#3a0524" stroke-width="3" stroke-linecap="round"/></svg></span><span class="sr">Bekijk groter</span></a>
+          </div>
         <div class="text">
           <h2>Je maand in één getal</h2>
           <p>Bovenaan staat wat je overhoudt als alles betaald is. De rekeningen die deze maand nog komen, zijn er dus al af.</p>
@@ -46,48 +48,67 @@
         </div>
       </div>
     </section>
-    <section class="job ground-yellow">
+    <section class="job scallop ground-yellow">
       <div class="wide job-in">
         <div class="text">
           <h2>Chiken ziet alles aankomen</h2>
           <p>Je krijgt een seintje voordat er iets af gaat. Standaard is dat de dag ervoor om 19:00 uur. Een ander moment kiezen kan ook.</p>
           <p>Er staat geen bedrag in, tenzij je dat zelf aanzet. Liever helemaal geen meldingen? Dan werkt de rest gewoon.</p>
+          <div class="demo note" aria-hidden="true">
+            <img src="assets/icoon/icoon-180.png" width="44" height="44" alt=""><b>Morgen: Telefoon</b><small>nu</small><span>Deze gaat er morgen af.</span>
+          </div>
         </div>
         <div class="stage">
-          <div class="phone rising"><img src="assets/schermen/meldingen.webp" width="780" height="1696" alt="Het scherm Meldingen, met een voorbeeld: Morgen: Telefoon. Deze gaat er morgen af." loading="lazy"></div>
-          <img class="hen  chiken" src="assets/kippen/chiken.svg" width="650" height="850" alt="Chiken, een witte kip met grijze veren">
+          <div class="phone-in">
+            <a class="phone rising" href="assets/schermen/meldingen.webp"><span class="frame"><img src="assets/schermen/meldingen.webp" width="780" height="1696" alt="Het scherm Meldingen, met een voorbeeld: Morgen: Telefoon. Deze gaat er morgen af." loading="lazy"></span><span class="glass"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.6 12.6 17 17M14 8.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Z" fill="none" stroke="#3a0524" stroke-width="3" stroke-linecap="round"/></svg></span><span class="sr">Bekijk groter</span></a>
+          </div>
+          <span class="hen chiken"><img src="assets/kippen/chiken.svg" width="650" height="850" alt="Chiken, een witte kip met grijze veren" loading="lazy"></span>
         </div>
       </div>
     </section>
-    <section class="job flip ground-peach">
+    <section class="job scallop ground-peach flip">
       <div class="wide job-in">
         <div class="text">
           <h2>Nugget doet de rekeningen</h2>
           <p>Huur, telefoon, sportschool: je vult het één keer in en Nugget onthoudt het. Elke week, elke maand, één keer per jaar of in je eigen ritme.</p>
           <p>Even geen pilates? Zet het op pauze. En is er iets duurder geworden, dan pas je het vanaf dat moment aan.</p>
+          <div class="demo sum" role="img" aria-label="Voorbeeld: erin € 2.219,00 en eruit € 1.439,09">
+            <p><span>Erin</span><span>€ 2.219,00</span></p>
+            <p><span>Eruit</span><span>€ 1.439,09</span></p>
+          </div>
         </div>
         <div class="stage">
-          <div class="phone rising"><img src="assets/schermen/alles-op-een-rij.webp" width="780" height="1696" alt="Het scherm Alles op een rij, met vaste inkomsten zoals salaris en vaste uitgaven zoals telefoon, huur en gitaarles." loading="lazy"></div>
-          <img class="hen right nugget" src="assets/kippen/nugget.svg" width="550" height="935" alt="Nugget, een slanke oranjebruine kip">
+          <div class="phone-in">
+            <a class="phone rising" href="assets/schermen/alles-op-een-rij.webp"><span class="frame"><img src="assets/schermen/alles-op-een-rij.webp" width="780" height="1696" alt="Het scherm Alles op een rij, met vaste inkomsten zoals salaris en vaste uitgaven zoals telefoon, huur en gitaarles." loading="lazy"></span><span class="glass"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.6 12.6 17 17M14 8.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Z" fill="none" stroke="#3a0524" stroke-width="3" stroke-linecap="round"/></svg></span><span class="sr">Bekijk groter</span></a>
+          </div>
+          <span class="hen nugget"><img src="assets/kippen/nugget.svg" width="550" height="935" alt="Nugget, een slanke oranjebruine kip" loading="lazy"></span>
         </div>
       </div>
     </section>
-    <section class="job ground-mint">
+    <section class="job scallop ground-mint">
       <div class="wide job-in">
         <div class="text">
           <h2>Cashew zit op je spaargeld</h2>
           <p>Kies waar je voor spaart en vul het nest met tien eitjes. De app rekent voor hoeveel je deze maand opzij kunt zetten.</p>
           <p>Komt het een keer niet uit? Dan blijft het nest gewoon staan. Het geld zelf zet je over bij je bank, de app houdt het alleen bij.</p>
+          <div class="demo nest" role="img" aria-label="Voorbeeld: 6 van de 10 eitjes liggen in het nest">
+            <div class="eggs"><i></i><i></i><i></i><i></i><i></i><i></i><i class="open"></i><i class="open"></i><i class="open"></i><i class="open"></i></div>
+            <span>6 van 10 eitjes</span>
+          </div>
         </div>
         <div class="stage">
-          <div class="phone rising"><img src="assets/schermen/sparen.webp" width="780" height="1696" alt="Het spaarscherm voor een weekend Parijs. Cashew zit op een nest met zes eieren. Er staat € 240 van € 400." loading="lazy"></div>
-          <img class="hen  cashew" src="assets/kippen/cashew.svg" width="960" height="690" alt="Cashew, een brede grijze kip">
+          <div class="phone-in">
+            <a class="phone rising" href="assets/schermen/sparen.webp"><span class="frame"><img src="assets/schermen/sparen.webp" width="780" height="1696" alt="Het spaarscherm voor een weekend Parijs. Cashew zit op een nest met zes eieren. Er staat € 240 van € 400." loading="lazy"></span><span class="glass"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.6 12.6 17 17M14 8.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Z" fill="none" stroke="#3a0524" stroke-width="3" stroke-linecap="round"/></svg></span><span class="sr">Bekijk groter</span></a>
+          </div>
+          <span class="hen cashew"><img src="assets/kippen/cashew.svg" width="960" height="690" alt="Cashew, een brede grijze kip" loading="lazy"></span>
         </div>
       </div>
     </section>
-    <section>
+    <section class="scallop">
       <div class="wide month">
-        <div class="phone"><img src="assets/schermen/widgets.webp" width="780" height="1696" alt="Het scherm Widgets, met voorbeelden voor op je beginscherm en de keuze waar je bedragen wilt zien." loading="lazy"></div>
+        <div class="phone-in">
+            <a class="phone" href="assets/schermen/widgets.webp"><span class="frame"><img src="assets/schermen/widgets.webp" width="780" height="1696" alt="Het scherm Widgets, met voorbeelden voor op je beginscherm en de keuze waar je bedragen wilt zien." loading="lazy"></span><span class="glass"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.6 12.6 17 17M14 8.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Z" fill="none" stroke="#3a0524" stroke-width="3" stroke-linecap="round"/></svg></span><span class="sr">Bekijk groter</span></a>
+          </div>
         <div class="text">
           <h2>Ook zonder de app te openen</h2>
           <p>Zet een widget op je beginscherm of je toegangsscherm. Op je toegangsscherm staan geen bedragen, tot jij dat verandert.</p>
@@ -95,15 +116,18 @@
         </div>
       </div>
     </section>
-    <section class="own">
+    <section class="own scallop ground-ink">
       <div class="wide own-in">
-        <h2>Wat je invult, blijft van jou</h2>
-        <p>Het staat op je telefoon en wij kunnen er niet bij. Spaarkip is niet verbonden met je bank en stuurt niets naar ons.</p>
-        <p><a href="privacy.html">Lees hoe het zit met je gegevens</a></p>
+        <div class="text">
+          <h2>Wat je invult, blijft van jou</h2>
+          <p>Het staat op je telefoon en wij kunnen er niet bij. Spaarkip is niet verbonden met je bank en stuurt niets naar ons.</p>
+          <a class="button" href="privacy.html">Lees hoe het zit met je gegevens</a>
+        </div>
+        <span class="hen cashew asleep"><img src="assets/kippen/cashew-slaapt.svg" width="960" height="690" alt="Cashew slaapt" loading="lazy"></span>
       </div>
     </section>
   </main>
-  <footer class="end">
+  <footer class="end at-home">
     <div class="wide">
       <a href="./">Spaarkip</a>
       <a href="privacy.html">Privacy</a>

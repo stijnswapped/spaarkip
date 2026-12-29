@@ -2,16 +2,16 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffc21a">
   <title>Hulp en contact bij Spaarkip</title>
   <meta name="description" content="Een vraag over Spaarkip? Hier staan antwoorden en het adres om te mailen.">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icoon/icoon-64.png">
   <link rel="apple-touch-icon" href="assets/icoon/icoon-180.png">
-  <link rel="preload" href="assets/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#inhoud">Naar de tekst</a>
@@ -19,48 +19,74 @@
     <div class="wide">
       <header class="top">
         <a class="home" href="./"><img src="assets/icoon/icoon-180.png" width="40" height="40" alt="">Spaarkip</a>
-        <nav aria-label="Pagina's"><ul><li><a href="privacy.html">Privacy</a></li><li><a href="hulp.html" aria-current="page">Hulp</a></li></ul></nav>
+        <nav aria-label="Pagina's"><ul><li><a class="pill" href="privacy.html">Privacy</a></li><li><a class="pill" href="hulp.html" aria-current="page">Hulp</a></li></ul></nav>
       </header>
       <div class="page-top-in">
         <h1>Hulp en contact</h1>
-        <img class="chiken" src="assets/kippen/chiken.svg" width="650" height="850" alt="">
+        <span class="hen chiken"><img src="assets/kippen/chiken.svg" width="650" height="850" alt=""></span>
       </div>
     </div>
   </div>
   <main id="inhoud" class="scallop">
     <div class="wide read">
-      <p class="lead">Kom je ergens niet uit, werkt er iets niet of heb je een idee? Stuur een mail.</p>
-      <p><a class="button" href="mailto:stijnvdd2007@icloud.com">stijnvdd2007@icloud.com</a></p>
-      <p>Schrijf erbij welke iPhone je hebt en welke versie van iOS. Bedragen of andere privédingen hoeven er niet in.</p>
-
-      <h2>Wat betekent ‘Nog over’?</h2>
-      <p>Dat is wat je overhoudt als alle rekeningen van deze maand betaald zijn. De rekeningen die nog komen, zijn er dus al af.</p>
-
-      <h2>Kan Spaarkip bij mijn bank?</h2>
-      <p>Nee. Je vult alles zelf in. Zet je in de app iets opzij, dan maak je het geld zelf over bij je bank.</p>
-
-      <h2>Ik krijg geen meldingen</h2>
-      <p>Ga in de app naar Instellingen en tik op ‘Rekeningen en inkomen’. Staan de meldingen uit op je iPhone, dan zie je daar een knop om ze aan te zetten.</p>
-
-      <h2>Hoe zet ik een widget neer?</h2>
-      <p>Houd je vinger op een lege plek van je beginscherm. Tik op Wijzig, dan op Voeg widget toe, en zoek Spaarkip.</p>
-
-      <h2>Hoe verander of stop ik iets dat steeds terugkomt?</h2>
-      <p>Ga naar Instellingen en dan naar ‘Alles op een rij’. Tik op de drie puntjes ernaast. Je kunt het aanpassen, op pauze zetten of verwijderen.</p>
-
-      <h2>Ik krijg een nieuwe iPhone</h2>
-      <p>Zet je alles over van je oude naar je nieuwe iPhone, of zet je een reservekopie terug? Dan gaan je gegevens uit Spaarkip mee. Kijk op je nieuwe iPhone of alles er staat voordat je de oude leegmaakt.</p>
-      <p>Met ‘Bewaar een kopie’ maak je een bestand voor jezelf. De app kan dat bestand niet weer openen.</p>
-
-      <h2>Hoe wis ik alles?</h2>
-      <p>Ga naar Instellingen en tik op ‘Wis alles’. Dat kun je niet terugdraaien. Op de pagina <a href="privacy.html">Privacy</a> staat wat er precies weggaat.</p>
+      <div class="read-in">
+        <p class="lead">Kom je ergens niet uit, werkt er iets niet of heb je een idee? Stuur een mail.</p>
+        <p><a class="button" href="mailto:stijnvdd2007@icloud.com">stijnvdd2007@icloud.com</a></p>
+        <p>Schrijf erbij welke iPhone je hebt en welke versie van iOS. Bedragen of andere privédingen hoeven er niet in.</p>
+        <div class="questions">
+          <h2>Vragen</h2>
+          <details class="q" id="wat-betekent-nog-over">
+            <summary><h3>Wat betekent ‘Nog over’?</h3></summary>
+            <div class="answer">
+              <p>Dat is wat je overhoudt als alle rekeningen van deze maand betaald zijn. De rekeningen die nog komen, zijn er dus al af.</p>
+            </div>
+          </details>
+          <details class="q" id="kan-spaarkip-bij-mijn-bank">
+            <summary><h3>Kan Spaarkip bij mijn bank?</h3></summary>
+            <div class="answer">
+              <p>Nee. Je vult alles zelf in. Zet je in de app iets opzij, dan maak je het geld zelf over bij je bank.</p>
+            </div>
+          </details>
+          <details class="q" id="ik-krijg-geen-meldingen">
+            <summary><h3>Ik krijg geen meldingen</h3></summary>
+            <div class="answer">
+              <p>Ga in de app naar Instellingen en tik op ‘Rekeningen en inkomen’. Staan de meldingen uit op je iPhone, dan zie je daar een knop om ze aan te zetten.</p>
+            </div>
+          </details>
+          <details class="q" id="hoe-zet-ik-een-widget-neer">
+            <summary><h3>Hoe zet ik een widget neer?</h3></summary>
+            <div class="answer">
+              <p>Houd je vinger op een lege plek van je beginscherm. Tik op Wijzig, dan op Voeg widget toe, en zoek Spaarkip.</p>
+            </div>
+          </details>
+          <details class="q" id="hoe-verander-of-stop-ik-iets-dat-steeds-terugkomt">
+            <summary><h3>Hoe verander of stop ik iets dat steeds terugkomt?</h3></summary>
+            <div class="answer">
+              <p>Ga naar Instellingen en dan naar ‘Alles op een rij’. Tik op de drie puntjes ernaast. Je kunt het aanpassen, op pauze zetten of verwijderen.</p>
+            </div>
+          </details>
+          <details class="q" id="ik-krijg-een-nieuwe-iphone">
+            <summary><h3>Ik krijg een nieuwe iPhone</h3></summary>
+            <div class="answer">
+              <p>Zet je alles over van je oude naar je nieuwe iPhone, of zet je een reservekopie terug? Dan gaan je gegevens uit Spaarkip mee. Kijk op je nieuwe iPhone of alles er staat voordat je de oude leegmaakt.</p>
+              <p>Met ‘Bewaar een kopie’ maak je een bestand voor jezelf. De app kan dat bestand niet weer openen.</p>
+            </div>
+          </details>
+          <details class="q" id="hoe-wis-ik-alles">
+            <summary><h3>Hoe wis ik alles?</h3></summary>
+            <div class="answer">
+              <p>Ga naar Instellingen en tik op ‘Wis alles’. Dat kun je niet terugdraaien. Op de pagina <a href="privacy.html">Privacy</a> staat wat er precies weggaat.</p>
+            </div>
+          </details>
+        </div>
+      </div>
     </div>
   </main>
   <footer class="end">
     <div class="wide">
       <a href="./">Spaarkip</a>
       <a href="privacy.html">Privacy</a>
-      <a href="hulp.html">Hulp en contact</a>
+      <a href="hulp.html" aria-current="page">Hulp en contact</a>
       <a href="assets/fonts/BagelFatOne-OFL.txt">Licentie Bagel Fat One</a>
       <a href="assets/fonts/Gabarito-OFL.txt">Licentie Gabarito</a>
     </div>
