@@ -1,0 +1,152 @@
+@font-face {
+  font-family: "Bagel Fat One";
+  src: url("../fonts/bagel-fat-one.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Gabarito;
+  src: url("../fonts/gabarito.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* The colours of the app: four grounds, cream to read on, one ink. */
+:root {
+  --ink: #3a0524;
+  --muted: #6b3a54;
+  --pink: #ff5ba3;
+  --yellow: #ffc21a;
+  --mint: #6fd3b0;
+  --peach: #ff9d7a;
+  --cream: #fff4e0;
+  --line: #f5d3bc;
+  --side: clamp(1.25rem, 5vw, 4rem);
+  --scallop: clamp(3rem, 8vw, 5rem);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 500 1.125rem/1.55 Gabarito, ui-rounded, system-ui, sans-serif;
+}
+h1, h2, h3 { margin: 0; font-family: "Bagel Fat One", ui-rounded, system-ui, sans-serif; font-weight: 400; letter-spacing: -.02em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 8.2vw, 5.75rem); }
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+p, ul { margin: 0; text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .09em; }
+a:hover { text-decoration-thickness: .17em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: .3rem; }
+
+.skip { position: absolute; left: var(--side); top: -5rem; z-index: 5; padding: .7rem 1.1rem; background: var(--ink); color: #fff; border-radius: 0 0 1rem 1rem; }
+.skip:focus { top: 0; }
+.wide { width: min(100%, 76rem); margin-inline: auto; padding-inline: var(--side); }
+
+/* Top */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1rem; }
+.home { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; font: 400 1.5rem/1 "Bagel Fat One", ui-rounded, sans-serif; letter-spacing: -.02em; text-decoration: none; }
+.home img { width: 2.5rem; border-radius: .6rem; }
+.top ul { display: flex; gap: .25rem; padding: 0; margin-inline: -.9rem; list-style: none; }
+.top li a { display: flex; align-items: center; min-height: 44px; padding-inline: .9rem; border-radius: 99px; font-weight: 700; text-decoration: none; }
+.top li a:hover { text-decoration: underline; }
+.top [aria-current] { background: var(--ink); color: #fff; }
+.top [aria-current]:focus-visible { outline-color: var(--ink); }
+
+/* The scalloped edge of the month screen in the app. */
+.scallop { position: relative; background: var(--cream); }
+.scallop::before {
+  content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: calc(var(--scallop) / 3);
+  background: radial-gradient(ellipse 50% 100% at 50% 100%, var(--cream) 98%, transparent) center bottom / var(--scallop) 100% repeat-x;
+}
+
+/* First screen of the home page */
+.hero { overflow: hidden; background: var(--pink); }
+.hero-in { display: grid; gap: 2rem; padding-top: clamp(1.5rem, 5vw, 4rem); }
+.hero-text { display: grid; gap: 1.25rem; align-content: center; }
+.hero-text p { max-width: 32rem; font-size: 1.25rem; line-height: 1.45; }
+.hero-text .small { font-size: 1.0625rem; font-weight: 700; }
+/* Widths follow the size of the drawings, so the hens keep their real proportions. */
+.flock { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; }
+.flock img { flex: 0 1 auto; min-width: 0; }
+.flock .chiken { width: 31%; }
+.flock .nugget { width: 26.2%; margin-inline: -1%; }
+.flock .cashew { width: 45.8%; }
+@media (prefers-reduced-motion: no-preference) {
+  .flock img { transform-origin: 50% 100%; animation: up .5s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+  .flock .nugget { animation-delay: .12s; }
+  .flock .cashew { animation-delay: .24s; }
+  @keyframes up { from { opacity: 0; transform: translateY(1rem) scale(.92); } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* A phone with a real screen of the app in it */
+.phone { width: min(100%, 21rem); overflow: hidden; border: .55rem solid var(--ink); border-radius: 3.1rem; background: var(--ink); }
+.phone img { width: 100%; border-radius: 2.55rem; }
+.rising { aspect-ratio: 1206 / 1960; border-bottom: 0; border-radius: 3.1rem 3.1rem 0 0; }
+.rising img { border-radius: 2.55rem 2.55rem 0 0; }
+
+.text { display: grid; gap: 1.1rem; max-width: 34rem; }
+.month { display: grid; justify-items: center; gap: 2.5rem; padding-block: clamp(3rem, 8vw, 6rem); }
+
+/* One hen, one job, one ground */
+.job { overflow: hidden; background: var(--ground); }
+.job-in { display: grid; gap: 2.25rem; padding-top: clamp(3rem, 7vw, 5.5rem); }
+/* The phone stands on one side, so the hen covers as little of it as possible. */
+.stage { position: relative; display: flex; justify-content: flex-end; }
+.flip .stage { justify-content: flex-start; }
+.stage .phone { width: min(74%, 21rem); }
+.hen { position: absolute; bottom: 0; left: 0; }
+.hen.right { left: auto; right: 0; }
+.job .chiken { width: 31%; max-width: 11rem; }
+.job .nugget { width: 29%; max-width: 9.5rem; }
+.job .cashew { width: 42%; max-width: 15rem; }
+
+.own { background: var(--ink); color: #fff; }
+.own-in { display: grid; gap: 1.1rem; padding-block: clamp(3rem, 7vw, 5.5rem); }
+.own p { max-width: 38rem; }
+
+/* Pages to read */
+.page-top { overflow: hidden; background: var(--ground); }
+.page-top-in { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem; padding-top: clamp(1.5rem, 4vw, 3rem); }
+.page-top h1 { align-self: center; padding-bottom: 2.75rem; font-size: clamp(2.5rem, 7vw, 4.75rem); }
+.page-top-in img { position: relative; z-index: 1; width: clamp(7rem, 24vw, 15rem); }
+.page-top-in .cashew { width: clamp(9.5rem, 32vw, 21rem); }
+.read { padding-block: clamp(2.25rem, 5vw, 3.5rem) clamp(3.5rem, 8vw, 6rem); }
+.read > * { max-width: 42rem; }
+.read h2 { margin-top: 2.75rem; font-size: clamp(1.5rem, 3.4vw, 1.875rem); }
+.read h2 + *, .read p + p, .read p + ul, .read ul + p { margin-top: .75rem; }
+.read ul { padding-left: 1.2rem; }
+.read li + li { margin-top: .4rem; }
+.read li::marker { color: var(--pink); }
+.lead { font-size: 1.375rem; line-height: 1.42; }
+.date { color: var(--muted); }
+.button { display: inline-flex; align-items: center; max-width: 100%; min-height: 3.25rem; padding: .6rem 1.6rem; border-radius: 99px; background: var(--ink); color: #fff; font-size: 1.1875rem; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+.button:hover { background: #57103a; }
+.button:focus-visible { outline-color: var(--ink); border-radius: 99px; }
+
+.end { padding-block: 1.75rem; background: var(--ink); color: var(--cream); font-size: 1rem; }
+.end .wide { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; }
+.end a { display: inline-flex; align-items: center; min-height: 44px; }
+.own + .end { border-top: 2px solid #6b3a54; }
+
+@media (min-width: 52rem) {
+  .hero-in { grid-template-columns: 1fr 1.65fr; column-gap: 3rem; align-items: end; }
+  .hero-in h1 { grid-column: 1 / -1; font-size: min(7.7vw, 6.1rem); white-space: nowrap; }
+  .hero-text { align-self: center; padding-bottom: 4rem; }
+  .month, .job-in { grid-template-columns: 1fr 1fr; align-items: center; column-gap: 4rem; }
+  .job-in { align-items: end; }
+  .job .text { align-self: center; padding-bottom: 4rem; }
+  .flip .stage { order: -1; }
+  .stage .phone { width: min(66%, 22rem); }
+  .job .chiken { width: 36%; max-width: none; }
+  .job .nugget { width: 31%; max-width: none; }
+  .job .cashew { width: 46%; max-width: none; }
+}
+
+.ground-yellow { --ground: var(--yellow); }
+.ground-peach { --ground: var(--peach); }
+.ground-mint { --ground: var(--mint); }
